@@ -4,9 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a Remotion video project scaffolded from the `create-video` TikTok-style captioning
-template. It renders a video (`public/sample-video.mp4` by default) with animated,
-TikTok-style burned-in captions, generated via Whisper.cpp transcription.
+The repo root is a thin wrapper; the actual project lives in [`remotion-video/`](./remotion-video).
+It's a Remotion video project scaffolded from the `create-video` TikTok-style captioning
+template. It renders a video (`remotion-video/public/sample-video.mp4` by default) with
+animated, TikTok-style burned-in captions, generated via Whisper.cpp transcription.
+
+All commands below are run from inside `remotion-video/`, not the repo root.
 
 ## Commands
 
@@ -23,6 +26,8 @@ There is no unit test suite; correctness is verified via `npm run lint` (eslint 
 rendering/previewing the composition.
 
 ## Architecture
+
+All paths below are relative to `remotion-video/`.
 
 - `src/index.ts` — entry point, calls `registerRoot(RemotionRoot)`. This is the file passed to
   `npx remotion render`.
@@ -57,12 +62,13 @@ rendering/previewing the composition.
 
 ## Working with videos and captions
 
-- To caption a new video: drop it into `public/`, run `node sub.mjs <path-to-file>` (or with no
-  args to caption everything), then update the composition's `src` default prop (or pass a
-  different `src` prop when rendering) to point at it.
+- To caption a new video: drop it into `remotion-video/public/`, run
+  `node sub.mjs <path-to-file>` (or with no args to caption everything), then update the
+  composition's `src` default prop (or pass a different `src` prop when rendering) to point at
+  it.
 - Whisper.cpp and its model files are downloaded on first use of `sub.mjs`/`npm run
   create-subtitles` (the `medium.en` model is ~1.5GB) — this is a one-time, potentially slow
-  step. `whisper.cpp` and rendered `out/` videos are gitignored; imported source videos under
-  `public/` are not.
+  step. `whisper.cpp` and rendered `out/` videos are gitignored (via
+  `remotion-video/.gitignore`); imported source videos under `public/` are not.
 - Non-English audio requires changing `WHISPER_MODEL` in `whisper-config.mjs` to a variant
   without the `.en` suffix, and setting `WHISPER_LANG` accordingly.
