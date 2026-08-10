@@ -6,3 +6,8 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 whisper.cpp
+
+# Raw client footage: too large for git (hundreds of MB) and not meant to
+# be committed history. Keep it locally in public/ so composition props
+# pointing at it still resolve.
+public/main_video.mp4
