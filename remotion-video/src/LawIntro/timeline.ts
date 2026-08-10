@@ -69,3 +69,9 @@ export const DARK_CASE_HIGHLIGHT_WORDS = [
   "internasional",
   "sistem",
 ];
+
+// Exact mention timestamps within the roleModel section, for popping up
+// the ECB/IMF/Baker & McKenzie assets right as each is name-checked.
+export const ROLE_MODEL_ECB_FRAME = f(96790);
+export const ROLE_MODEL_IMF_FRAME = f(98690);
+export const ROLE_MODEL_BAKER_FRAME = f(103410);

@@ -11,7 +11,9 @@ export const EmojiExplosion: React.FC<{
   readonly emojis: string[];
   readonly count?: number;
   readonly durationInFrames?: number;
-}> = ({ emojis, count = 18, durationInFrames = 24 }) => {
+  /** Peak scale particles reach mid-flight — bump toward 3 for a "bursting toward camera" feel. */
+  readonly maxScale?: number;
+}> = ({ emojis, count = 18, durationInFrames = 24, maxScale = 1.2 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const cx = width / 2;
@@ -39,7 +41,7 @@ export const EmojiExplosion: React.FC<{
         const x = cx + Math.cos(angle) * distance;
         const y = cy + Math.sin(angle) * distance;
         const rotation = interpolate(progress, [0, 1], [0, 180 + random(`rot-${i}`) * 360]);
-        const scale = interpolate(progress, [0, 0.2, 1], [0.2, 1.2, 0.9]);
+        const scale = interpolate(progress, [0, 0.2, 1], [0.2, maxScale, maxScale * 0.75]);
         const emoji = emojis[i % emojis.length];
 
         return (
