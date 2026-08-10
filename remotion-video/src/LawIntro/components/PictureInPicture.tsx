@@ -1,16 +1,18 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
 /**
- * Splits the frame into a top half (B-roll / role-model reference) and a
- * bottom half (main talking-head video, shrunk down), per the brief's
- * "role model" beat. The main video slides/shrinks in rather than
- * snapping to the split layout.
+ * Covers the top half of the frame with B-roll / role-model reference
+ * content and draws the divider line, per the brief's "role model" beat.
+ * Deliberately transparent everywhere else — the bottom half is left to
+ * show the main talking-head video, which is shrunk into that space by
+ * PipShrink at the composition level (a single persistent video layer,
+ * not a second instance), so this component must not paint an opaque
+ * background over it.
  */
 export const PictureInPicture: React.FC<{
   readonly top: React.ReactNode;
-  readonly bottom: React.ReactNode;
-}> = ({ top, bottom }) => {
+}> = ({ top }) => {
   const frame = useCurrentFrame();
   const { fps, height } = useVideoConfig();
 
@@ -23,12 +25,9 @@ export const PictureInPicture: React.FC<{
   const splitY = interpolate(enter, [0, 1], [height, height / 2]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+    <>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: splitY, overflow: "hidden" }}>
         {top}
-      </div>
-      <div style={{ position: "absolute", top: splitY, left: 0, right: 0, bottom: 0, overflow: "hidden" }}>
-        {bottom}
       </div>
       <div
         style={{
@@ -40,6 +39,6 @@ export const PictureInPicture: React.FC<{
           backgroundColor: "white",
         }}
       />
-    </AbsoluteFill>
+    </>
   );
 };

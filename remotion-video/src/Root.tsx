@@ -10,6 +10,7 @@ import {
   calculateLawIntroMetadata,
   lawIntroSchema,
 } from "./LawIntro/MainComposition";
+import mainVideoWords from "../public/main_video.json";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -38,7 +39,7 @@ export const RemotionRoot: React.FC = () => {
           src: staticFile("main_video.mp4"),
           name: "Jody Jahja",
           nim: "205260045",
-          words: [],
+          words: mainVideoWords,
         }}
       />
     </>
