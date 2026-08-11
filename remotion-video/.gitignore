@@ -11,3 +11,7 @@ whisper.cpp
 # be committed history. Keep it locally in public/ so composition props
 # pointing at it still resolve.
 public/main_video.mp4
+public/edited_video.mp4
+
+# Whisper's scratch audio-extraction directory.
+temp/
