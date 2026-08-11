@@ -12,6 +12,8 @@ whisper.cpp
 # pointing at it still resolve.
 public/main_video.mp4
 public/edited_video.mp4
+public/edited_video_enhanced.mp4
+public/edited_video_enhanced.mp4.part_*
 
 # Whisper's scratch audio-extraction directory.
 temp/
